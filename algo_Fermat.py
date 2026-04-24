@@ -90,6 +90,8 @@ test_nombres = [
     # --- Le test de sécurité (Nombre Premier) ---
     9973         
 ]
+
+
 for i in test_nombres :
 
     print(algo_Fermat_rec(i))
