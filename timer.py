@@ -1,5 +1,6 @@
 import time
 from algo_naif import *
+from algo_Fermat import *
 
 def compare_algo(algo1 , algo2 , n , repetition = 10) :
 
@@ -12,7 +13,7 @@ def compare_algo(algo1 , algo2 , n , repetition = 10) :
     
     start2 = time.perf_counter()
     for i in range(repetition):
-        algo2(n,2)
+        algo2(n)
     end2 = time.perf_counter()
 
     print(f"Temps algo 1 : {end1 - start1}")
@@ -21,7 +22,9 @@ def compare_algo(algo1 , algo2 , n , repetition = 10) :
 
 
 
-compare_algo(algo_naif,algo_naif_rec,15,10)
+#compare_algo(algo_naif,algo_naif_rec,15,10)
+
+compare_algo(algo_naif,algo_Fermat,8989,10)
 
 
 

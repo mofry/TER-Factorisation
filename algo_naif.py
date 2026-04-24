@@ -40,7 +40,8 @@ def algo_naif_rec(n,d) :
     else :
         return algo_naif_rec(n , d+1)
 
-res_rec = algo_naif_rec(15,2)
+
+res_rec = algo_naif_rec(8989,2)
 print(f"resultat algo_rec : {res_rec}")
     
 
