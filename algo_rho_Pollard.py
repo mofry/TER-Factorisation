@@ -1,8 +1,8 @@
 from math import gcd 
 
 
-def f(x):
-    return x**2 +1
+def f(x , n):
+    return (x**2 + 1) % n
 
 def algo_rho_pollard (n) :
 
@@ -13,27 +13,27 @@ def algo_rho_pollard (n) :
 
     """
 
-    x = 1
-
+    x , y ,pgcd = 2,2,1
     diviseurs = []
 
-    for i in range(1,n):
+    while pgcd == 1 :
 
-        xn = f(x)
-        x = f(x)
-        yn = f(x) 
+        x = f(x , n)
+        y = f(f(y , n) , n) 
 
         #on évalue à chaque fois le pgcd de x-y et n pour
         #savoir si ya eu collision
 
-        pgcd = gcd(abs(xn-yn),n) 
+        pgcd = gcd(abs(x-y),n) 
 
-        if pgcd != 1 and pgcd < n :
-            diviseurs.append(pgcd)
-            diviseurs.append(n/pgcd)
+        if pgcd == n:
+            # Échec : il faudrait recommencer avec un x0 ou une fonction f différents
+            return "Échec (collision totale)"
+    diviseurs.append(pgcd)
+    diviseurs.append(n/pgcd)
 
-            return diviseurs
-    return 1
+    return diviseurs
+    
 
 print(algo_rho_pollard(1768))
             

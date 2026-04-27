@@ -39,7 +39,7 @@ def Fermat_Partiel(n) :
 
 
 
-def algo_Fermat_rec(n):
+def algo_Fermat(n):
 
     if (est_premier(n)):
 
@@ -49,7 +49,7 @@ def algo_Fermat_rec(n):
 
         p,q = Fermat_Partiel(n)
 
-        res = (algo_Fermat_rec(p) + algo_Fermat_rec(q))
+        res = (algo_Fermat(p) + algo_Fermat(q))
 
         return sorted(res)
 
@@ -59,42 +59,6 @@ def algo_Fermat_rec(n):
         
     
 
-# Format : (Nombre à factoriser, Liste des facteurs attendus)
-test_nombres = [
-    # --- Tests de base (Vérifie la récursion pour > 2 facteurs) ---
-    15,          
-    105,         
-    1001,        
-    
-    # --- 4 chiffres (Efficacité maximale de Fermat) ---
-    1147,        
-    1763,        
-    3961,        
-    9991,        
-    
-    # --- Carrés parfaits (Vérifie si b = 0 est bien géré) ---
-    1369,        
-    9409,        
-    
-    # --- 5 et 6 chiffres (Mesure de la montée en charge) ---
-    10403,       
-    31621,       
-    115939,      
-    994009,      
-    
-    # --- 7 chiffres (Le vrai test de performance) ---
-    1006009,     
-    4000009,     
-    9999991,     
-    
-    # --- Le test de sécurité (Nombre Premier) ---
-    9973         
-]
-
-
-for i in test_nombres :
-
-    print(algo_Fermat_rec(i))
 
 
     

@@ -21,14 +21,6 @@ def algo_naif(n):
 
 
 
-#Tests de la factorisation
-
-result = algo_naif(9)
-
-print(result)
-
-
-
 def algo_naif_rec(n,d) :
 
     if n == 1:
@@ -41,8 +33,6 @@ def algo_naif_rec(n,d) :
         return algo_naif_rec(n , d+1)
 
 
-res_rec = algo_naif_rec(8989,2)
-print(f"resultat algo_rec : {res_rec}")
     
 
         
