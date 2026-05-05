@@ -1,5 +1,4 @@
-from math import sqrt, ceil 
-
+from math import *
 
 
 def est_premier(n):
@@ -17,21 +16,21 @@ def est_premier(n):
 
 
 def Fermat_Partiel(n) :
-    """
-    L'algo de Fermat concerne que les nombres impairs.
-    Il part du principe que tout nombre impair s'écrit 
-    comme différence de 2 carrés.
-    n**2 = a**2 - b**2
-    """
-   
-    a = ceil(sqrt(n))
+    
+
+    a = isqrt(n)
+
+    if a*a < n :
+        a+=1 # dans le cas où on a pas un carré parfait
+
+
     b_square = a**2 - n
 
-    while sqrt(b_square).is_integer() == False :
+    while isqrt(b_square)**2 != b_square :
         a+=1
         b_square = a**2 - n
 
-    b = sqrt(b_square)
+    b = isqrt(b_square)
 
    
  
@@ -41,13 +40,20 @@ def Fermat_Partiel(n) :
 
 def algo_Fermat(n):
 
-    if (est_premier(n)):
 
+    if n % 2 == 0:
+        res = [2] + algo_Fermat(n // 2)
+        return sorted(res)
+    
+    p , q = Fermat_Partiel(n)
+
+    if p == 1 or q ==1 :
         return [n]
+
+
     
     else :
 
-        p,q = Fermat_Partiel(n)
 
         res = (algo_Fermat(p) + algo_Fermat(q))
 
@@ -55,12 +61,72 @@ def algo_Fermat(n):
 
 
 
+
+
+
+def miller_rabin(n, k=10):  # Test de primalité ultra rapide
+    if n <= 3: return n > 1
+    if n % 2 == 0: return False
     
+    # Trouver r et d tel que n - 1 = 2^r * d
+    r, d = 0, n - 1
+    while d % 2 == 0:
+        r += 1
+        d //= 2
+    
+    # Témoins de Miller
+    for _ in range(k):
+        import random
+        a = random.randint(2, n - 2)
+        x = pow(a, d, n)
+        if x == 1 or x == n - 1:
+            continue
+        for _ in range(r - 1):
+            x = pow(x, 2, n)
+            if x == n - 1:
+                break
+        else:
+            return False
+    return True
+
+"""def Fermat_Partiel(n):
+    a = math.isqrt(n)
+    if a*a < n:
+        a += 1
+    
+    b_square = a**2 - n
+    while True:
+        b = math.isqrt(b_square)
+        if b*b == b_square:
+            return a - b, a + b
         
+        # Optimisation : au lieu de recalculer a**2, on utilise la suite des impairs
+        b_square += 2*a + 1
+        a += 1
+
+def algo_Fermat(n):
+    if n % 2 == 0:
+        return sorted([2] + algo_Fermat(n // 2))
+
+
+    if miller_rabin(n):
+        return [n]
+    
+    p, q = Fermat_Partiel(n)
+    
+    # On factorise récursivement
+    return sorted(algo_Fermat(p) + algo_Fermat(q))
+
+# TEST
+
     
 
-
+#présenter ce que j'ai reelement compris du principe des algorithmes
+#Présenter eventuellement les algorithmes
+#Mettre en évidence les cas où on a une performance optimale pour chaque algo et expliquer pourquoi
+#Montrer également les cas limites où c'est plus compliqué pour les algos
+#Indiquer les points d'amélioration que j'ai en tête
 
     
-
+"""
 

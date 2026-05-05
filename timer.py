@@ -1,82 +1,166 @@
 import time
+import sys
+import os
+import signal
+import json
+import matplotlib.pyplot as plt
+import datetime
+sys.setrecursionlimit(10000)  # Augmenter la limite de récursion pour les grands nombres
 from algo_naif import *
 from algo_Fermat import *
 from algo_rho_Pollard import *
+from dataset import *
 
-def temps_algo(algo1 , algo2 , algo3 ,  dataset , cle = "8_chiffres") :
 
 
-    start1,start2,start3,end1,end2, end3 = 0,0,0,0,0,0
 
-    start1 = time.perf_counter()
+
+
+
+def handler(signum , frame) :
+    raise TimeoutError("Temps limite d'execution atteint")
+
+
+def est_carre(dataset , cle) : 
+    cmp = 0
     for i in dataset[cle] :
-        algo1(i)
-    end1 = time.perf_counter()
-    tps_moyen1 = (end1-start1)/10
+        if sqrt(i).is_integer():
+
+            cmp+=1
+    return cmp
 
 
+
+
+
+def temps_moyen(algo, valeurs, timeout=120):
+    if not valeurs:
+        return 0.0
+
+    signal.signal(signal.SIGALRM, handler)
+    signal.alarm(timeout)
+    try:
+        start = time.perf_counter()
+        for valeur in valeurs:
+            algo(valeur)
+        end = time.perf_counter()
+        signal.alarm(0)
+        return (end - start) / len(valeurs)
+    except TimeoutError:
+        signal.alarm(0)
+        print(f"    {algo.__name__} sur cette catégorie a dépassé {timeout}s")
+        return None
+
+
+def trier_categories(dataset):
+    """Trie les catégories par nombre de chiffres (croissant)"""
+    return sorted(dataset.keys(), key=lambda cle: int(cle.split('_')[0]))
+# la fonction trie les clés du dataset dans l'ordre croissant 
+# .split('_') permet de construire une liste en à partir des éléments séparés pas le '_'
+
+
+def temps_par_categorie(algos, dataset, categories=None, timeout=120):
+    if categories is None:
+        categories = trier_categories(dataset)
+
+    # On crée une structure pour stocker les résultats par algo
+    # { "algo_naif": [tps_cat1, tps_cat2, ...], "algo_Fermat": [...] }
+    resultats = {algo.__name__: [] for algo in algos}
+
+    print("\n" + "="*70)
+    print("MESURE DES PERFORMANCES")
+    print("="*70)
     
+    for cle in categories:
+        valeurs = dataset[cle]
+        print(f"Catégorie {cle} :")
+        for algo in algos:
+            tps = temps_moyen(algo, valeurs, timeout=timeout)
+            if tps is None:
+                print(f"    {algo.__name__:<15} : TIMEOUT")
+                resultats[algo.__name__].append(None)
+            else:
+                print(f"    {algo.__name__:<15} : {tps:.6f}s")
+                resultats[algo.__name__].append(tps)
+    return resultats
 
-    start2 = time.perf_counter()
-    for i in dataset[cle] :
-        algo2(i)
-    end2 = time.perf_counter()
-    tps_moyen2 = (end2-start3)/10
-
-
-
-    start3 = time.perf_counter()
-    for i in dataset[cle] :
-        algo3(i)
-    end3 = time.perf_counter()
-    tps_moyen3 = (end3-start3)/10
-
-
-
-    print(f" Algo naïf : {tps_moyen1}")
-    print(f" Algo de Fermat : {tps_moyen2}")
-    print(f" Algo rho de Pollard : {tps_moyen3}")
+"""def mesurer_temps_par_categorie(algo, dataset, categories=None, timeout=120):
+    if categories is None:
+        categories = trier_categories(dataset)
+    return [temps_moyen(algo, dataset[cle], timeout=timeout) for cle in categories]"""
 
 
+def afficher_courbes(algos, noms, dataset, categories=None, log_scale=False, timeout=120):
+    if categories is None:
+        categories = trier_categories(dataset)
 
 
+    x = [int(cle.split('_')[0]) for cle in categories]
 
 
-#Construction du dataset 
-"""
-Je vais dans un premier temps faire un dataset avec 
-des nombres semi premiers qui vont de 5 à 10 chiffres maximum
+    tous_les_temps = temps_par_categorie(algos, dataset, categories, timeout=timeout)
 
-"""
-
-
-dataset = {
-    "5_chiffres": [10403, 24067, 41117, 50653, 64219, 70607, 85639, 91523, 98929, 99991],
-    "6_chiffres": [100907, 251509, 401321, 521443, 607217, 735161, 804529, 882067, 954121, 998857],
-    "7_chiffres": [1005221, 2244221, 3501221, 4811561, 5714341, 6902261, 7401101, 8254421, 9112213, 9997729],
-    "8_chiffres": [10022329, 25055021, 42100801, 55104037, 68085031, 72051211, 84022441, 89100121, 94110301, 99981601],
-    "9_chiffres": [100028009, 250015001, 400032007, 520014023, 600072017, 730051013, 800045029, 880020067, 950041021, 999988001],
-    "10_chiffres": [1000030001, 2500055001, 4000077001, 5200014003, 6000072017, 7300051001, 8000045029, 8800020067, 9500041021, 9999982001]
-}
-
-
-
-
-temps_algo(algo_naif,algo_Fermat,algo_rho_pollard,dataset)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    # Tracé des courbes
+    plt.figure(figsize=(10, 6))
     
+    for algo, nom in zip(algos, noms):
+   
+        y_brut = tous_les_temps[algo.__name__]
+        
+
+        y = [t if t is not None else float('nan') for t in y_brut] 
+        
+        plt.plot(x, y, marker='o', label=nom)
+
+
+    plt.title("Comparaison des performances : " + ("Échelle Log" if log_scale else "Échelle Linéaire"))
+    plt.xlabel("Nombre de chiffres")
+    plt.ylabel("Temps moyen (secondes)")
+    plt.xticks(x)
+    plt.grid(True, which="both", ls="-", alpha=0.5)
+    plt.legend()
+    
+    if log_scale:
+        plt.yscale("log")
+
+    # Sauvegarde de fichiers courbes et datasets 
+    os.makedirs('courbes', exist_ok=True)
+    timestamp = datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
+    filename = f"courbes/bench_{timestamp}.png"
+    plt.savefig(filename, dpi=150)
+    print(f"\nGraphique sauvegardé : {filename}")
+    plt.show()
+
+
+
+
+#DATASET OPTIMAUX POUR CHAQUE ALGORITHME
+
+ds_fermat = generate_dataset(modele="optimal_fermat")
+ds_naif = generate_dataset(modele="optimal_naif")
+ds_rho = generate_dataset(modele="optimal_rho")
+
+#DATASET RANDOM
+
+ds_random = generate_dataset(modele="random")
+
+
+
+
+if __name__ == "__main__":
+    #temps_algo([algo_Fermat], dataset)
+    #temps_algo([algo_naif,algo_Fermat,algo_rho_pollard], ds_random, timeout=10)
+
+    try :
+        afficher_courbes(
+            [algo_naif, algo_Fermat, algo_rho_pollard],
+            ["Naïf", "Fermat", "Pollard"],
+            ds_random,
+            timeout=10
+        )
+
+    except TimeoutError :
+
+        print("Temps écoulé")
+        
+        
