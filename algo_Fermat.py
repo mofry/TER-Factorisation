@@ -13,7 +13,7 @@ def est_premier(n):
     return True
 
 
-
+"""
 
 def Fermat_Partiel(n) :
     
@@ -58,8 +58,64 @@ def algo_Fermat(n):
         res = (algo_Fermat(p) + algo_Fermat(q))
 
         return sorted(res)
+"""
 
 
+
+
+
+
+def Fermat_Partiel(n):
+    iterations = 0  # <--- 1. Initialisation du compteur
+    a = isqrt(n)
+
+    if a * a < n:
+        a += 1 # dans le cas où on a pas un carré parfait
+
+    b_square = a**2 - n
+
+    # La boucle principale de Fermat (C'est ici qu'on compte le travail)
+    while isqrt(b_square)**2 != b_square:
+        iterations += 1  # <--- 2. On compte l'itération !
+        a += 1
+        b_square = a**2 - n
+
+    b = isqrt(b_square)
+   
+    # 3. On retourne un triplet (p, q, nombre d'itérations)
+    return a - b, a + b, iterations
+
+
+def algo_Fermat(n):
+    iterations_totales = 0  # Compteur global pour cet appel et ses enfants
+
+    # Cas des nombres pairs
+    if n % 2 == 0:
+        iterations_totales += 1
+        # On récupère le résultat ET les itérations du sous-appel
+        facteurs_suivants, iters_suivantes = algo_Fermat(n // 2)
+        return sorted([2] + facteurs_suivants), iterations_totales + iters_suivantes
+    
+    # Appel de la fonction de calcul (qui renvoie maintenant 3 variables)
+    p, q, iters_fermat = Fermat_Partiel(n)
+    
+    # On ajoute les itérations faites par Fermat_Partiel
+    iterations_totales += iters_fermat
+
+    # Condition d'arrêt (Nombre premier)
+    if p == 1 or q == 1:
+        return [n], iterations_totales
+    
+    else:
+        # Appels récursifs sur les deux moitiés
+        facteurs_p, iters_p = algo_Fermat(p)
+        facteurs_q, iters_q = algo_Fermat(q)
+        
+        # On additionne tout le travail fait par les enfants
+        iterations_totales += (iters_p + iters_q)
+
+        res = facteurs_p + facteurs_q
+        return sorted(res), iterations_totales
 
 
 

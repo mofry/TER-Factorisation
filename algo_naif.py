@@ -21,16 +21,16 @@ def algo_naif(n):
 
 
 
-def algo_naif_rec(n, d=2):
+def algo_naif_rec(n):
     """Version itérative (compatible avec l'interface récursive)"""
     diviseurs = []
     
-    # Vérifier le diviseur 2
+
     while n % 2 == 0:
         diviseurs.append(2)
         n = n // 2
     
-    # Vérifier les diviseurs impairs
+  
     d = 3
     while d * d <= n:
         while n % d == 0:
