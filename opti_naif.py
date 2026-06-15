@@ -262,8 +262,6 @@ def opti_divisions_successives(data) :
 
 
 
-
-
 def opti_algo_naif(n):
     diviseurs = []
     tableau = []
@@ -311,7 +309,97 @@ def opti_algo_naif(n):
         # --- B. TON CALCUL DU SAUT ---
         pente_max = n / (d**2)
         partie_decimale = (n / d) - floor(n / d)
-        quotient_entier = n/d
+      
+        tableau.append({
+            'Nombre_N': n,
+            'Nombre_D': d,
+            'Quotient_N_D': n / d,
+            'Est_Entier': False,
+            'Partie_decimale': partie_decimale,
+            'Pente_max': pente_max
+        })
+
+ 
+
+        if partie_decimale > pente_max :
+
+            saut = floor(partie_decimale / pente_max)
+            d += max(1, saut)
+   
+            if d % 2 == 0:
+                d += 1
+  
+        else :
+            d += 2 # Avancée classique au prochain impair
+
+    
+    if not diviseurs:
+        diviseurs = [1, n]
+
+    # Sauvegarde
+    if tableau:
+        df = pd.DataFrame(tableau)
+        df.to_csv("./opti_ascendant_saut.csv", sep=';', index=False, decimal=',')
+    
+    return diviseurs, iteration
+
+
+
+
+
+
+
+
+
+
+def opti_algo_naif_saut_pair(n):
+    diviseurs = []
+    tableau = []
+    iteration = 0
+    
+    if n < 2:
+        return [], 0
+
+
+    if n % 2 == 0:
+        iteration += 1
+        return [2, n // 2], iteration
+
+
+    d = ceil(sqrt(n))
+    
+
+    if d % 2 == 0:
+        d += 1
+        
+
+    limite = n // 3 
+    
+    while d <= limite:
+        iteration += 1
+        
+
+        if n % d == 0:
+            q = d          
+            p = n // d     
+            
+            diviseurs.append(p)
+            diviseurs.append(q)
+            
+            tableau.append({
+                'Nombre_N': n,
+                'Nombre_D': d,
+                'Quotient_N_D': p,
+                'Est_Entier': True,
+                'Partie_decimale': 0.0,
+                'Pente_max': n / (d**2)
+            })
+            break 
+            
+
+        pente_max = n / (d**2)
+        partie_decimale = (n / d) - floor(n / d)
+        quotient_entier = n//d
         distance_verticale = 0
         
         tableau.append({
@@ -330,20 +418,18 @@ def opti_algo_naif(n):
 
 
 
-        # Application du saut si les mathématiques le permettent
         if partie_decimale > pente_max :
 
             saut = floor(distance_verticale / pente_max)
             d += max(1, saut)
-            
-            # On réajuste pour s'assurer que d reste toujours un nombre impair
+   
             if d % 2 == 0:
                 d += 1
   
         else :
-            d += 2 # Avancée classique au prochain impair
+            d += 2 
 
-    # Si la boucle se termine sans rien trouver, le nombre est premier
+    
     if not diviseurs:
         diviseurs = [1, n]
 
@@ -437,46 +523,29 @@ def algo_naif(n):
 
 
 
-"""
+
 
 def test_validation_algorithme(nombres_a_tester):
-    for n in nombres_a_tester:
-        # 1. On stocke tous les diviseurs trouvés par la méthode naïve (lente mais sûre)
-        diviseurs_naifs = []
-        for k in range(2, int(n/2) + 1):
-            if n % k == 0:
-                diviseurs_naifs.append(k)
-                
-        # 2. On stocke tous les diviseurs trouvés par ta méthode optimisée (avec sauts)
-        diviseurs_opti = []
-        k = 2
-        limit = int(n / 2) + 1
-        while k < limit:
-            if n % k == 0:
-                diviseurs_opti.append(k)
-                k += 1
-                continue
-                
-            quotient = n / k
-            partie_decimale = quotient - floor(quotient)
-            pente_max = n / (k**2)
-            
-            if partie_decimale > pente_max:
-                saut = floor(partie_decimale / pente_max)
-                k += max(1, saut)
+
+
+        for n in nombres_a_tester:
+            # 1. On stocke tous les diviseurs trouvés par la méthode naïve (lente mais sûre)
+            diviseurs_naifs = algo_naif(n)[0]
+        
+                    
+            # 2. On stocke tous les diviseurs trouvés par ta méthode optimisée (avec sauts)
+            diviseurs_opti = opti_algo_naif(n)[0]
+
+            # 3. LE VERDICT
+            if diviseurs_naifs == diviseurs_opti:
+                print(f"✅ Succès pour {n} : Les deux méthodes ont trouvé {diviseurs_opti}")
             else:
-                k += 1
+                print(f"❌ ERREUR pour {n} ! ")
+                print(f"Naïf a trouvé : {diviseurs_naifs}")
+                print(f"Opti a trouvé : {diviseurs_opti}")
+                # Si cela arrive, c'est que l'algo a un bug !
 
-        # 3. LE VERDICT
-        if diviseurs_naifs == diviseurs_opti:
-            print(f"✅ Succès pour {n} : Les deux méthodes ont trouvé {diviseurs_opti}")
-        else:
-            print(f"❌ ERREUR pour {n} ! ")
-            print(f"Naïf a trouvé : {diviseurs_naifs}")
-            print(f"Opti a trouvé : {diviseurs_opti}")
-            # Si cela arrive, c'est que l'algo a un bug !
 
-"""
 
 
 
@@ -611,17 +680,6 @@ def roue_de_factorisation_base6(n , base = [2,3]):
 ##############################################
 
 
-
-
-
-dataset_test_opti_naif = generate_dataset("optimal_naif_avec_saut")
-print(dataset_test_opti_naif)
-
-
-
-print("Résultat naif optimise :", opti_algo_naif(40217))
-
-print("Résultat naif :", algo_naif(40217))
 
 
 

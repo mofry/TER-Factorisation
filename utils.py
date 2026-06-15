@@ -42,7 +42,7 @@ def generate_dataset(modele="random" , repetition = 5):
     dataset = {}
     
    # for digits in range(5, 16, 2):
-    for digits in range(5,12):
+    for digits in range(5,10):
         key = f"{digits}_chiffres"
         dataset[key] = []
         
