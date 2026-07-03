@@ -69,7 +69,7 @@ def Fermat_Partiel(n):
     iterations = 0  # <--- 1. Initialisation du compteur
     a = isqrt(n)
 
-    if a * a < n:
+    if a * a < n :
         a += 1 # dans le cas où on a pas un carré parfait
 
     b_square = a**2 - n
@@ -88,6 +88,10 @@ def Fermat_Partiel(n):
 
 def algo_Fermat(n):
     iterations_totales = 0  # Compteur global pour cet appel et ses enfants
+
+    # Cas limites : 0 et 1 (éviter récursion infinie pour 0)
+    if n <= 1:
+        return [n], 0
 
     # Cas des nombres pairs
     if n % 2 == 0:
