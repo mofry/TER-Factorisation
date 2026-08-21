@@ -1,1 +1,40 @@
-#Projet de TER au sujet de la factorisation d'entiers
+Projet de TER — Factorisation d'entiers
+=======================================
+
+Implémentation et comparaison d'algorithmes de factorisation : divisions
+successives (et ses optimisations), Fermat, Pollard rho, crible quadratique.
+
+
+DÉMARRAGE RAPIDE
+----------------
+
+    make install                      # crée .venv et installe les dépendances
+    .venv/bin/python bench.py --liste # quels algorithmes sont disponibles ?
+    .venv/bin/python bench.py naif fermat rho
+
+La dernière commande mesure les trois algorithmes, affiche le graphique et
+enregistre un PNG + un CSV dans courbes/.
+
+Guide complet du tracé des courbes : COURBES.md
+Aide en ligne :  .venv/bin/python bench.py --help
+Raccourcis :     make help
+
+
+ORGANISATION DU DÉPÔT
+---------------------
+
+    bench.py              Point d'entrée unique pour tracer les courbes.
+    COURBES.md            Guide d'utilisation de bench.py.
+
+    benchmark/            Outillage de mesure et de tracé.
+      registre.py           Catalogue des algorithmes (le fichier à éditer
+                            pour en ajouter un).
+      datasets.py           Catalogue des jeux de nombres à factoriser.
+      runner.py             Mesure (temps / itérations) avec timeout.
+      tracer.py             Génération du graphique et du CSV.
+
+    algos_classiques/     Versions de référence des algorithmes.
+    optimisations/        Versions optimisées.
+    utils.py              Génération des jeux de nombres, test de primalité.
+    courbes/              Graphiques et mesures produits.
+    tests/                Tests (make test).

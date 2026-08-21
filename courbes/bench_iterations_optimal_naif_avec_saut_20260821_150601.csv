@@ -1,0 +1,5 @@
+algorithme;unite;5_chiffres;6_chiffres;7_chiffres;8_chiffres;9_chiffres;10_chiffres
+Naïf (instrumenté);iterations;;;;;;
+Naïf + saut par la pente;iterations;46.25;112;330.75;874.75;2733.75;9360.5
+Naïf (divisions successives);iterations;;;;;;
+Fermat optimisé (k=1);iterations;86.75;311.5;937.25;2767;9226.75;27406.75
