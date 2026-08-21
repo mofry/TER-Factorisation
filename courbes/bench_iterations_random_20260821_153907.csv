@@ -1,0 +1,3 @@
+algorithme;unite;5_chiffres;6_chiffres;7_chiffres;8_chiffres;9_chiffres;10_chiffres;11_chiffres;12_chiffres;13_chiffres;14_chiffres
+Naïf (divisions successives);iterations;;;;;;;;;;
+Naïf + saut par la pente;iterations;164.333333;552.666667;1775.33333;5235.66667;16156.3333;33332.3333;155077.333;303423;1696923;5762690.33

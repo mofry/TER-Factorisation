@@ -38,11 +38,11 @@ def get_random_prime(lower, upper):
         if is_prime(p):
             return p
 
-def generate_dataset(modele="random" , repetition = 5):
+def generate_dataset(modele="random" , repetition = 10):
     dataset = {}
     
    # for digits in range(5, 16, 2):
-    for digits in range(5,10):
+    for digits in range(5,20):
         key = f"{digits}_chiffres"
         dataset[key] = []
         
@@ -156,8 +156,5 @@ def creer_ligne(n_actuel, div1, div2, est_entier1, est_entier2):
         'Est_Entier1': est_entier1,
         'Est_Entier2': est_entier2 if div2 is not None else False
     }
-s = "hello"
-print(s[2:4])
-
 # --- TESTS ---
 

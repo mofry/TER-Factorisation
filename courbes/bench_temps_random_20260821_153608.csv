@@ -1,0 +1,4 @@
+algorithme;unite;5_chiffres;6_chiffres;7_chiffres;8_chiffres;9_chiffres;10_chiffres;11_chiffres;12_chiffres;13_chiffres;14_chiffres;15_chiffres
+Naïf (divisions successives);secondes;1.69559e-05;6.96197e-05;4.74448e-05;0.0001580188;0.0003322896;;;;;;
+Fermat;secondes;0.0006874789;0.0109981915;0.0294307933;0.169448676;;;;;;;
+Pollard rho;secondes;4.09191e-05;4.2292e-05;6.0839e-05;0.0001204395;;;;;;;

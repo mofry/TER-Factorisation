@@ -1,0 +1,5 @@
+algorithme;unite;5_chiffres;6_chiffres;7_chiffres;8_chiffres;9_chiffres;10_chiffres
+Naïf (instrumenté);iterations;62.75;185.75;653.5;1907.75;6192;18668.5
+Naïf + saut par la pente;iterations;33.5;95.5;359.5;904.5;3961.75;8189.75
+Naïf + saut de partie entière paire;iterations;33.5;95.5;359.5;904.5;3961.75;8189.75
+Fermat optimisé;iterations;80.5;254;1013.5;2944.75;11085.75;26280

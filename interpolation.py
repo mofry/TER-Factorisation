@@ -1,4 +1,4 @@
-from opti_naif import *
+from optimisations.opti_naif import *
 
 from math import ceil, sqrt
 
